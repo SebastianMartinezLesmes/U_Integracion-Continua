@@ -29,9 +29,9 @@ La implementación inicial utiliza **Python, Flask, Docker y Docker Compose**, m
 | Documento | Descripción | Acceso |
 |---|---|---|
 | README principal | Descripción general del proyecto, arquitectura, tecnologías y estructura. | [README.md](./README.md) |
-| Documentación 1 | Primera documentación del proyecto. | [Ver documentación 1](./Docs/Documentacion_1.md) |
-| Documentación 2 | Segunda documentación del proyecto. | [Ver documentación 2](./Docs/Documentacion_2.md) |
-| Documentación 3 | Tercera documentación del proyecto. | [Ver documentación 3](./Docs/Documentacion_3.md) |
+| Documentación 1 | Primera documentación del proyecto. | [Ver documentación 1](./docs/entrega-1/documentacion.md) |
+| Documentación 2 | Segunda documentación del proyecto. | [Ver documentación 2](./docs/entrega-2/documentacion.md) |
+| Documentación 3 | Tercera documentación del proyecto. | [Ver documentación 3](./docs/entrega-3/documentacion.md) |
 
 ---
 
@@ -145,10 +145,10 @@ Esta arquitectura permite demostrar la comunicación entre aplicaciones independ
 | Docker | Contenerización de las aplicaciones. |
 | Docker Compose | Orquestación de los contenedores. |
 | GitHub Actions | Automatización de procesos CI. |
-| Jenkins | Herramienta contemplada dentro del contexto académico de CI/CD. |
-| Travis CI | Herramienta contemplada dentro del contexto académico de CI/CD. |
+| Jenkins | Pipeline declarativo (`Jenkinsfile`) ejecutado en un contenedor propio (`docker-compose.jenkins.yml`). |
+| Travis CI | Pipeline en `.travis.yml`: pruebas, build, `up --wait` y prueba de humo. |
+| Codeship | Configuración Pro (`codeship-services.yml` y `codeship-steps.yml`). Producto descontinuado el 31-ene-2026. |
 
-*La incorporación efectiva de Jenkins, Travis CI u otras herramientas dependerá de los requisitos de las entregas correspondientes.*
 
 ---
 
@@ -177,7 +177,7 @@ Esta etapa establece la infraestructura básica del proyecto mediante la creaci�
 
 **Resultado esperado:** disponer de dos servicios independientes ejecutándose en contenedores Docker y con capacidad de intercambiar información.
 
-**Documentación:** [`docs/entrega-1/README.md`](docs/entrega-1/README.md)
+**Documentación:** [`docs/entrega-1/documentacion.md`](docs/entrega-1/documentacion.md)
 
 ### Entrega 2 — Evolución e integración de herramientas
 
@@ -213,9 +213,9 @@ La última etapa estará enfocada en consolidar la solución y completar los pro
 - Validar el funcionamiento conjunto de los componentes.
 - Documentar los resultados y las evidencias finales.
 
-**Documentación:** [`docs/entrega-3/`](docs/entrega-3/)
+**Estado:** plataforma integrada con contenedores, Jenkins, Travis CI y Codeship, con pruebas unitarias y prueba de humo compartidas por todos los pipelines.
 
-*Los requisitos y criterios de aceptación se definirán de acuerdo con el enunciado oficial de la tercera entrega.*
+**Documentación:** [`docs/entrega-3/documentacion.md`](docs/entrega-3/documentacion.md)
 
 ---
 
@@ -376,6 +376,7 @@ Una vez iniciados los contenedores, los servicios pueden consultarse desde el na
 | `/` | GET | Información general del servicio. |
 | `/api/info` | GET | Información descriptiva y fecha de ejecución. |
 | `/api/saludo` | GET | Respuesta utilizada para comprobar la comunicación. |
+| `/api/version` | GET | Versión desplegada y herramienta de CI que construyó la imagen. |
 | `/health` | GET | Estado de salud del servicio. |
 
 **Dirección local:**
@@ -392,6 +393,7 @@ http://localhost:5000
 |---|---|---|
 | `/` | GET | Información general del servicio. |
 | `/api/comunicacion` | GET | Consume el endpoint del Servicio 1 y devuelve su respuesta. |
+| `/api/estado-general` | GET | Consolida salud y versión del Servicio 1 (503 si no responde). |
 | `/health` | GET | Estado de salud del servicio. |
 
 **Dirección local:**
@@ -464,6 +466,14 @@ El objetivo es reducir las validaciones manuales y detectar errores durante el p
 
 ## 🧪 Pruebas y validaciones
 
+```bash
+# Pruebas unitarias (12 pruebas, biblioteca estándar de Python + Flask)
+python -m unittest discover -s tests -t . -v
+
+# Con la plataforma levantada (docker compose up -d --wait)
+python scripts/smoke_test.py
+```
+
 Las pruebas permiten comprobar que la infraestructura y los servicios funcionan de acuerdo con lo establecido en la arquitectura.
 
 | Prueba | Resultado esperado |
@@ -477,6 +487,17 @@ Las pruebas permiten comprobar que la infraestructura y los servicios funcionan 
 | Workflow CI | Las etapas configuradas finalizan correctamente. |
 
 Los resultados definitivos deben respaldarse con las ejecuciones y evidencias obtenidas durante las pruebas.
+
+---
+
+### Pipelines por herramienta
+
+| Herramienta | Archivo | Qué ejecuta |
+|---|---|---|
+| Jenkins | `Jenkinsfile` | Validación, pruebas unitarias en contenedor, build, `up --wait`, integración, limpieza opcional. |
+| Travis CI | `.travis.yml` | Pruebas, build, `up --wait`, `scripts/smoke_test.py`. |
+| Codeship | `codeship-services.yml`, `codeship-steps.yml` | Pruebas en contenedor y prueba de humo entre servicios. |
+| GitHub Actions | `.github/workflows/ci.yml` | Vía principal: validación, pruebas, integración, imagen de Jenkins y publicación en GHCR. Ver [sección 6 de la documentación](docs/entrega-3/documentacion.md). |
 
 ---
 

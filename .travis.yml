@@ -1,0 +1,53 @@
+# Travis CI - Entrega 3
+# Requiere habilitar el repositorio en https://app.travis-ci.com (GitHub App)
+os: linux
+dist: jammy
+language: python
+python:
+  - "3.12"
+
+services:
+  - docker
+
+branches:
+  only:
+    - master
+    - main
+    - develop
+
+env:
+  global:
+    - CI_PROVIDER=travis
+    - APP_VERSION=3.0.${TRAVIS_BUILD_NUMBER}
+
+cache:
+  pip: true
+
+install:
+  - pip install -r docker/servicio-1/requirements.txt
+  - docker --version
+  - docker compose version
+
+before_script:
+  - docker compose config -q
+
+script:
+  # 1) Pruebas unitarias en el runner
+  - python -m unittest discover -s tests -t . -v
+  # 2) Construir imagenes y levantar la plataforma esperando healthchecks
+  - docker compose build
+  - docker compose up -d --wait
+  # 3) Prueba de humo de integracion entre contenedores
+  - python scripts/smoke_test.py
+
+after_failure:
+  - docker compose ps
+  - docker compose logs --tail=100
+
+after_script:
+  - docker compose down -v || true
+
+notifications:
+  email:
+    on_success: change
+    on_failure: always

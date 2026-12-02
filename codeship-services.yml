@@ -1,0 +1,36 @@
+# CloudBees Codeship Pro - Entrega 3
+# Nota: Codeship fue discontinuado por CloudBees el 31-ene-2026; esta configuracion
+# se conserva para cumplir el enunciado y es portable a otros runners basados en Docker.
+servicio-1:
+  build:
+    context: .
+    dockerfile: docker/servicio-1/Dockerfile
+  environment:
+    APP_VERSION: "3.0.codeship"
+    CI_PROVIDER: codeship
+
+servicio-2:
+  build:
+    context: .
+    dockerfile: docker/servicio-2/Dockerfile
+  environment:
+    SERVICIO_1_URL: http://servicio-1:5000
+    CI_PROVIDER: codeship
+  depends_on:
+    - servicio-1
+
+pruebas:
+  build:
+    context: .
+    dockerfile: docker/tests/Dockerfile
+
+integracion:
+  image: python:3.12-slim
+  depends_on:
+    - servicio-1
+    - servicio-2
+  environment:
+    SERVICIO_1_URL: http://servicio-1:5000
+    SERVICIO_2_URL: http://servicio-2:5001
+  volumes:
+    - ./scripts:/scripts

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" width="1400" height="780" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#90a4ae"/></marker>
+  </defs>
+  <rect width="1400" height="780" fill="#ffffff"/>
+  <text x="700" y="44" text-anchor="middle" font-size="26" font-weight="bold" fill="#0d2a4a">Flujo de integración y entrega continua – GitHub Actions</text>
+  <text x="700" y="72" text-anchor="middle" font-size="15" fill="#546e7a">Proyecto U_Integracion-Continua · Entrega 3 · Politécnico Grancolombiano</text>
+
+  <!-- Origen -->
+  <rect x="30" y="215" width="150" height="90" rx="10" fill="#eceff1" stroke="#37474f" stroke-width="2"/>
+  <text x="105" y="252" text-anchor="middle" font-size="16" font-weight="bold" fill="#263238">Desarrollador</text>
+  <text x="105" y="276" text-anchor="middle" font-size="13" fill="#455a64">git push / PR</text>
+  <rect x="215" y="215" width="150" height="90" rx="10" fill="#eceff1" stroke="#37474f" stroke-width="2"/>
+  <text x="290" y="252" text-anchor="middle" font-size="16" font-weight="bold" fill="#263238">GitHub</text>
+  <text x="290" y="276" text-anchor="middle" font-size="13" fill="#455a64">master · develop</text>
+  <line x1="180" y1="260" x2="213" y2="260" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="365" y1="260" x2="408" y2="260" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- Panel Actions -->
+  <rect x="410" y="95" width="965" height="470" rx="14" fill="#f4f9ff" stroke="#1565c0" stroke-width="2.5"/>
+  <text x="430" y="125" font-size="16" font-weight="bold" fill="#1565c0">Workflow: CI-CD Plataforma Integrada (.github/workflows/ci.yml)</text>
+
+  <!-- Job 1 -->
+  <rect x="430" y="195" width="195" height="130" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <circle cx="455" cy="220" r="14" fill="#1565c0"/><text x="455" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">1</text>
+  <text x="478" y="226" font-size="15" font-weight="bold" fill="#0d2a4a">Validación</text>
+  <text x="446" y="254" font-size="12" fill="#37474f">docker compose config</text>
+  <text x="446" y="272" font-size="12" fill="#37474f">YAML: Travis y Codeship</text>
+  <text x="446" y="290" font-size="12" fill="#37474f">Archivos de cada pipeline</text>
+
+  <!-- Job 2 -->
+  <rect x="680" y="195" width="195" height="130" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="705" cy="220" r="14" fill="#2e7d32"/><text x="705" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">2</text>
+  <text x="728" y="226" font-size="15" font-weight="bold" fill="#1b5e20">Pruebas</text>
+  <text x="696" y="254" font-size="12" fill="#37474f">12 pruebas unittest</text>
+  <text x="696" y="272" font-size="12" fill="#37474f">En el runner (Python 3.12)</text>
+  <text x="696" y="290" font-size="12" fill="#37474f">En contenedor (Dockerfile)</text>
+
+  <!-- Job 3 -->
+  <rect x="930" y="195" width="195" height="130" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <circle cx="955" cy="220" r="14" fill="#e65100"/><text x="955" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">3</text>
+  <text x="978" y="226" font-size="15" font-weight="bold" fill="#bf360c">Integración</text>
+  <text x="946" y="254" font-size="12" fill="#37474f">compose build</text>
+  <text x="946" y="272" font-size="12" fill="#37474f">up -d --wait (healthy)</text>
+  <text x="946" y="290" font-size="12" fill="#37474f">smoke_test.py + logs</text>
+
+  <!-- Job 4 -->
+  <rect x="680" y="395" width="195" height="115" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <circle cx="705" cy="420" r="14" fill="#6a1b9a"/><text x="705" y="425" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">4</text>
+  <text x="728" y="426" font-size="15" font-weight="bold" fill="#4a148c">Imagen Jenkins</text>
+  <text x="696" y="456" font-size="12" fill="#37474f">Build de docker/jenkins</text>
+  <text x="696" y="474" font-size="12" fill="#37474f">Docker CLI + Compose</text>
+
+  <!-- Job 5 -->
+  <rect x="1160" y="285" width="195" height="130" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+  <circle cx="1185" cy="310" r="14" fill="#00695c"/><text x="1185" y="315" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">5</text>
+  <text x="1208" y="316" font-size="15" font-weight="bold" fill="#004d40">Publicar</text>
+  <text x="1176" y="344" font-size="12" fill="#37474f">Solo push a master/main</text>
+  <text x="1176" y="362" font-size="12" fill="#37474f">Imágenes a ghcr.io</text>
+  <text x="1176" y="380" font-size="12" fill="#37474f">Etiquetas 3.0.N y latest</text>
+
+  <!-- Flechas jobs -->
+  <line x1="625" y1="260" x2="678" y2="260" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="875" y1="260" x2="928" y2="260" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+  <polyline points="527,325 527,452 678,452" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+  <polyline points="1125,260 1142,260 1142,330 1158,330" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+  <polyline points="875,490 1142,490 1142,370 1158,370" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="560" y="446" font-size="11" fill="#546e7a">needs</text>
+
+  <!-- Entorno de contenedores -->
+  <rect x="930" y="345" width="195" height="115" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1027" y="366" text-anchor="middle" font-size="12" font-weight="bold" fill="#795548">red-integracion (Docker)</text>
+  <rect x="942" y="378" width="82" height="48" rx="6" fill="#ffffff" stroke="#f9a825"/>
+  <text x="983" y="398" text-anchor="middle" font-size="11" fill="#37474f">Servicio 1</text>
+  <text x="983" y="414" text-anchor="middle" font-size="11" fill="#37474f">:5000</text>
+  <rect x="1031" y="378" width="82" height="48" rx="6" fill="#ffffff" stroke="#f9a825"/>
+  <text x="1072" y="398" text-anchor="middle" font-size="11" fill="#37474f">Servicio 2</text>
+  <text x="1072" y="414" text-anchor="middle" font-size="11" fill="#37474f">:5001</text>
+  <line x1="1024" y1="402" x2="1030" y2="402" stroke="#795548" stroke-width="2"/>
+  <line x1="1027" y1="325" x2="1027" y2="344" stroke="#f9a825" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="1027" y="448" text-anchor="middle" font-size="11" fill="#795548">HTTP entre contenedores</text>
+
+  <!-- Salidas -->
+  <text x="430" y="545" font-size="13" fill="#455a64">Salidas de evidencia: resumen del job (prueba de humo) · artefacto con logs de contenedores · imágenes en Packages</text>
+
+  <!-- Herramientas equivalentes -->
+  <text x="700" y="608" text-anchor="middle" font-size="15" font-weight="bold" fill="#37474f">Otras herramientas de CI: mismas etapas, configuradas en el repositorio y validadas por el job 1</text>
+  <rect x="410" y="630" width="290" height="100" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="555" y="662" text-anchor="middle" font-size="16" font-weight="bold" fill="#37474f">Jenkins</text>
+  <text x="555" y="686" text-anchor="middle" font-size="12" fill="#546e7a">Jenkinsfile · contenedor :8080</text>
+  <text x="555" y="706" text-anchor="middle" font-size="12" fill="#546e7a">7 etapas, limpieza opcional</text>
+  <rect x="720" y="630" width="290" height="100" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="865" y="662" text-anchor="middle" font-size="16" font-weight="bold" fill="#37474f">Travis CI</text>
+  <text x="865" y="686" text-anchor="middle" font-size="12" fill="#546e7a">.travis.yml · Python 3.12 + Docker</text>
+  <text x="865" y="706" text-anchor="middle" font-size="12" fill="#546e7a">Depende de créditos del plan</text>
+  <rect x="1030" y="630" width="325" height="100" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="1192" y="662" text-anchor="middle" font-size="16" font-weight="bold" fill="#37474f">Codeship Pro</text>
+  <text x="1192" y="686" text-anchor="middle" font-size="12" fill="#546e7a">codeship-services.yml · codeship-steps.yml</text>
+  <text x="1192" y="706" text-anchor="middle" font-size="12" font-weight="bold" fill="#c62828">Descontinuado el 31-ene-2026</text>
+  <line x1="555" y1="628" x2="555" y2="568" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <line x1="865" y1="628" x2="865" y2="568" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <line x1="1192" y1="628" x2="1192" y2="568" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <text x="30" y="760" font-size="12" fill="#78909c">Flechas continuas: orden de ejecución (needs). Flechas punteadas: configuración equivalente validada por el workflow.</text>
+</svg>

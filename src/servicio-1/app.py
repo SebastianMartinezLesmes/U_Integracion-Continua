@@ -1,6 +1,7 @@
 
 from flask import Flask, jsonify
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 
@@ -30,6 +31,16 @@ def saludo():
         "servicio": "Servicio 1",
         "mensaje": "Hola desde el Servicio 1",
         "respuesta": "Comunicación entre contenedores exitosa"
+    })
+
+
+@app.route("/api/version", methods=["GET"])
+def version():
+    """Informa la versión desplegada y la herramienta de CI que construyó la imagen."""
+    return jsonify({
+        "servicio": "Servicio 1",
+        "version": os.getenv("APP_VERSION", "3.0.0"),
+        "construido_por": os.getenv("CI_PROVIDER", "local")
     })
 
 

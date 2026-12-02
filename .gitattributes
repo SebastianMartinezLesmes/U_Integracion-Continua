@@ -1,0 +1,11 @@
+# Evita que CRLF de Windows rompa Dockerfiles, YAML y scripts en los runners Linux
+* text=auto
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
+Jenkinsfile text eol=lf
+*.md text eol=lf
+*.png binary
+*.gif binary

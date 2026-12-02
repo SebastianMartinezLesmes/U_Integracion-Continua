@@ -1,0 +1,7 @@
+- name: Pruebas unitarias
+  service: pruebas
+  command: python -m unittest discover -s tests -t . -v
+
+- name: Pruebas de integracion entre contenedores
+  service: integracion
+  command: python /scripts/smoke_test.py
